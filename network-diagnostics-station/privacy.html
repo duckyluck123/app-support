@@ -14,6 +14,7 @@ body{margin:0;background:var(--back);color:var(--ink);font:17px/1.6 -apple-syste
 main{max-width:680px;margin:0 auto;padding:40px 20px 56px}
 h1{font-size:32px;line-height:1.2;margin:0 0 8px;text-wrap:balance}
 h2{font-size:20px;margin:32px 0 8px}
+.card h2{margin-top:0}
 p,ul,dl{margin:0 0 14px}
 ul{padding-left:22px}
 dt{font-weight:650;margin-top:18px}
@@ -38,10 +39,10 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
 <li><strong>Websites:</strong> HTTP Check sends the whole address you enter, including anything after a question mark. SSL Website Check and Full Checkup send only the name and ask for the front page. If a site sends the check on to another address, the app follows up to five of these redirects, which can lead to other companies. An address that starts with http:// is not encrypted.</li>
 <li><strong>The routers on the way</strong> pass every check along. Traceroute asks each of them to answer.</li>
 <li><strong>Your DNS service</strong>, usually your router, internet provider or VPN, is asked to look up names.</li>
-<li><strong>Network Health</strong> asks your router, your DNS service and Cloudflare for an answer when you tap <strong>Check now</strong>. If Cloudflare does not answer, it asks Google too. It sends them nothing you entered.</li>
+<li><strong>Network Health</strong> works when you tap <strong>Check now</strong>. It opens connections to Cloudflare at 1.1.1.1 and, over IPv6, 2606:4700:4700::1111, and sends pings to one of them. If Cloudflare does not accept a connection over IPv4 or IPv6, it does the same with Google at 8.8.8.8 or 2001:4860:4860::8888. It asks your DNS service for one fixed name, cloudflare-dns.com, and the first device on the way, usually your router, for an answer. It sends nothing you entered. Cloudflare and Google see your public IP address.</li>
 <li><strong>Cloudflare and Google public DNS</strong> receive the name you enter in DNS Observatory and Full Checkup. Cloudflare also receives it in Email DNS Security, with the DKIM selector if you enter one. Both see your public IP address. To find an answer, any DNS service can pass the name on to the servers in charge of it.</li>
 </ul>
-<p>Website checks and requests to Cloudflare and Google say that they come from this app. Please do not enter private names, passwords or private links.</p>
+<p>Website checks and the DNS questions this app sends to Cloudflare and Google name the app. The connections and pings of Network Health do not. Please do not enter private names, passwords or private links.</p>
 
 <h2>What Cloudflare and Google do with it</h2>
 <p>Both are independent of us, and their own policies apply. On December 30, 2026, those policies said:</p>
@@ -49,6 +50,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
 <li><strong>Google</strong> uses the records for security, to improve the service and for statistics, not for advertising. Records with your IP address are deleted within 48 hours, or later when Google is dealing with a security or abuse problem. Google keeps a sample without IP addresses, with no time limit given. It includes the name you looked up and the city or region your connection seems to come from. <a href="https://developers.google.com/speed/public-dns/privacy">Google's policy</a></li>
 <li><strong>Cloudflare</strong> uses the records to run its service and for research. It does not sell them or use them for advertising. It shortens your IP address and deletes the records within 25 hours, apart from limited samples and totals. It lets APNIC, a nonprofit internet registry, study looked-up names without your IP address. <a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/">Cloudflare's policy</a></li>
 </ul>
+<p>Those policies are about DNS questions. They may not cover the connections and pings of Network Health, which ask none.</p>
 <p>Your DNS service and the sites you test decide for themselves what they keep.</p>
 
 <h2>If you test a website that we run</h2>
@@ -62,22 +64,22 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
 <p>It also keeps, only on your device:</p>
 <ul>
 <li><strong>Saved devices:</strong> the addresses, names and descriptions you enter. Delete them one by one.</li>
-<li><strong>History:</strong> up to your last 100 results, which can include IP addresses, device names, open ports and domains. In web addresses, anything after a question mark or # is left out. The oldest results are removed first. You can delete single results, choose <strong>Clear</strong> to delete all, or turn <strong>Keep history</strong> off.</li>
+<li><strong>History:</strong> up to your last 100 results or about 2 MB, which can include IP addresses, device names, open ports and domains. The oldest results are removed first. In the results of website checks, anything after a question mark or # in a web address is left out, and so are the records in Google's DNS answers. Names that devices share and DNS records from other services are kept as they were received. History is on when you first open the app. Turn <strong>Keep history</strong> off to stop adding results. That does not delete the ones already there. Delete them one by one, or choose <strong>Clear</strong> to delete all.</li>
 </ul>
-<p>If one of these files is damaged, the app puts the damaged copy aside on your device. Clearing history removes its copy. Deleting your last saved device removes the other.</p>
-<p>Deleting the app removes everything. If you back up your device, the backup includes all of the above. Explanations and advice are worked out on your device.</p>
+<p>If one of these files is damaged, the app puts the damaged copy aside on your device, because it may still be possible to recover it. If that happens to history, history is off until you turn it on again. <strong>Clear</strong> in History also deletes damaged history, and closes finished results on the other screens. A result page or report that is still open stays until you close it, and a check that was running keeps its result on its screen. <strong>Delete the damaged copy</strong> appears in Saved devices when there is one. A damaged list of recent addresses is deleted at once. If something could not be stored or deleted, the app says so and lets you try again. Results and addresses that an earlier version kept are cleaned in the same way when the app opens them. If the file itself cannot be updated then, the app says so, tries again the next time you open it, and lets you delete it.</p>
+<p>Deleting the app removes all of this from the device. If you back up your device, the backup can include all of the above, and the app cannot delete anything from a backup. Explanations and advice are worked out on your device.</p>
 <h2>PDF reports and sharing</h2>
-<p>PDF reports are made on your device and are not sent to us. They can show IP addresses, device names, open ports and domains, and the app warns you before you share one. When you copy, share, print or save a result, it goes where you send it, and the app cannot delete it from there.</p>
+<p>PDF reports are made on your device and are not sent to us. They can show IP addresses, device names, open ports and domains, and the app warns you before you share one. When you copy, share, print or save a result, it goes where you send it. The app cannot delete those copies, and clearing history does not remove them.</p>
 
 <h2>What the app never asks for</h2>
 <p>Your name, email, location, contacts, photos, camera or microphone. Services that see your IP address can estimate roughly where you are.</p>
 
 <h2>Your choices</h2>
 <ul>
-<li>Nothing is sent until you start a check, and <strong>Stop</strong> ends it.</li>
-<li>To send nothing to Cloudflare or Google public DNS from this app, do not use Network Health, DNS Observatory, Email DNS Security or Full Checkup.</li>
+<li>Nothing is sent until you start a check. <strong>Stop</strong> ends it, but cannot take back what was already sent, and a name lookup that iOS has started can still finish.</li>
+<li>The app itself contacts Cloudflare or Google public DNS only in Network Health, DNS Observatory, Email DNS Security and Full Checkup. Other checks can still reach them if you test one of their addresses, if a website you test uses their services, or if your device or network uses their DNS.</li>
 <li>To stop the app from reaching devices on your network, open Settings, then Privacy &amp; Security, then Local Network, and turn off Diagnostics.</li>
-<li>To ask us to delete something we hold about you, contact us as described below. We may keep what we need to deal with abuse.</li>
+<li>To ask us to delete something we hold about you, use the private contact below. Tell us the website, the time and your public IP address then. Many people can share one address, so we may ask something more to be sure that a record is yours. We may keep what we need to deal with abuse. Backups are not changed one record at a time.</li>
 <li>We cannot delete what others keep. Please ask them directly.</li>
 </ul>
 
@@ -97,7 +99,8 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
 <p>If this policy changes, the new version will appear on this page with a new date.</p>
 
 <h2>Contact</h2>
-<p>Open a request on our <a href="https://github.com/duckyluck123/app-support/issues">support page at GitHub</a>. Everyone can read requests there, so do not include IP addresses, names or results. For a private matter, say only that you need private contact, and we will arrange it with you.</p>
+<p><strong>Private matters and deletion requests:</strong> <a href="mailto:mobileapphelp@proton.me?subject=Network%20Diagnostics%20Station">mobileapphelp@proton.me</a></p>
+<p><strong>Questions about the app:</strong> open a request at <a href="https://github.com/duckyluck123/app-support/issues">GitHub</a> and name the app. Everyone can read requests there. Never include IP addresses, names, results or anything else private.</p>
 <footer><a href="support.html">Help and support</a></footer>
 </main>
 </body>
