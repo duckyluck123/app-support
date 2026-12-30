@@ -1,2 +1,10 @@
-# app-support
-Privacy policies and support pages for our apps
+# App support
+
+Public privacy policies and support pages for our apps.
+
+- [Support homepage](https://duckyluck123.github.io/app-support/)
+- Network Diagnostics Station: [Privacy policy](https://duckyluck123.github.io/app-support/network-diagnostics-station/privacy.html) · [Support](https://duckyluck123.github.io/app-support/network-diagnostics-station/support.html)
+
+For support, open an [issue](https://github.com/duckyluck123/app-support/issues) and name the app in the title. Issues are public. Do not share personal information, private addresses, diagnostic results or screenshots containing them.
+
+More apps will be listed when their pages are ready.
