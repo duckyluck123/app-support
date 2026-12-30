@@ -14,6 +14,7 @@ body{margin:0;background:var(--back);color:var(--ink);font:17px/1.6 -apple-syste
 main{max-width:680px;margin:0 auto;padding:40px 20px 56px}
 h1{font-size:32px;line-height:1.2;margin:0 0 8px;text-wrap:balance}
 h2{font-size:20px;margin:32px 0 8px}
+.card h2{margin-top:0}
 p,ul,dl{margin:0 0 14px}
 ul{padding-left:22px}
 dt{font-weight:650;margin-top:18px}
@@ -29,7 +30,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
 <main>
 <h1>Network Diagnostics Station support</h1>
 <p>Help for the iPhone and iPad app. On your Home Screen it is called <strong>Diagnostics</strong>.</p>
-<div class="card"><p><strong>Need a hand?</strong> <a href="https://github.com/duckyluck123/app-support/issues">Open a request at GitHub</a>. You need a free GitHub account.</p><p>Please say which device you have, which tool you used and what happened. Everyone can read requests, so leave out IP addresses, device names, domains and screenshots that show them.</p></div>
+<div class="card"><p><strong>Need a hand?</strong> <a href="https://github.com/duckyluck123/app-support/issues">Open a request at GitHub</a>. You need a free GitHub account.</p><p>Please start the title with the name of the app, and say which device you have, which tool you used and what happened. Everyone can read requests, so leave out IP addresses, device names, domains and screenshots that show them.</p><p><strong>Private matters and deletion requests:</strong> <a href="mailto:mobileapphelp@proton.me?subject=Network%20Diagnostics%20Station">mobileapphelp@proton.me</a></p></div>
 
 <h2>Where to start</h2>
 <ul>
@@ -64,11 +65,15 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:v
 <dt>Does the app work on mobile data?</dt>
 <dd>Yes, except Network Scan. Some mobile networks and VPNs block pings and traces.</dd>
 <dt>Why does Network Health say "Not tested"?</dt>
-<dd>It measures only when you tap <strong>Check now</strong>. After five minutes, or when you change networks, the values are shown as earlier results, because they may no longer be true.</dd>
-<dt>Why does the router say "Not tested" when the internet works?</dt>
-<dd>Many routers and mobile networks do not answer this kind of message.</dd>
+<dd>It measures only when you tap <strong>Check now</strong>. After five minutes, or when your connection changes or you leave the app, the values are shown as earlier results, because they may no longer be true.</dd>
+<dt>Why does the gateway say "Not tested" when the internet works?</dt>
+<dd>The gateway is the first device on the way, usually your router. Many routers and mobile networks do not answer this kind of message.</dd>
+<dt>Does "Internet" mean that every website works?</dt>
+<dd>No. It means that Cloudflare or Google accepted a connection. Run <strong>Full Checkup</strong> on a website to test that one.</dd>
 <dt>Where are my results and saved devices kept?</dt>
-<dd>Only on your device and in its backups. In <strong>History</strong> you can delete results or stop keeping them. The app keeps the last 100.</dd>
+<dd>On your device, and possibly in its backups. In <strong>History</strong> you can delete results or stop adding new ones. The app keeps up to the last 100. Copies you shared or saved, and backups, are not changed.</dd>
+<dt>Why are Google's DNS records missing in History and reports?</dt>
+<dd>They are shown only on the screen of the check itself. Google's terms limit copies of its answers.</dd>
 <dt>How do I make a PDF report?</dt>
 <dd>Tap <strong>PDF report</strong> below a result. To put several in one report, open <strong>History</strong> and tap <strong>Select</strong>, up to 20.</dd>
 <dt>Is the advice always right?</dt>
