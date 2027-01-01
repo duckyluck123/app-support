@@ -4,40 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>App Support</title>
+<meta name="description" content="Privacy policies and help for our iPhone and iPad apps.">
 <link rel="canonical" href="https://duckyluck123.github.io/app-support/">
+<meta name="theme-color" content="#0b1220">
 <style>
-:root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.6; }
-body { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem; }
-h1 { line-height: 1.15; margin-bottom: .5rem; }
-section { border: 1px solid GrayText; border-radius: .8rem; padding: 1.1rem 1.4rem; margin: 1.5rem 0; }
-h2 { font-size: 1.25rem; margin-top: 0; }
-ul { padding-left: 1.3rem; }
-a { color: LinkText; text-underline-offset: .2em; }
-a:focus-visible { outline: 2px solid currentColor; outline-offset: .25rem; }
-footer { border-top: 1px solid GrayText; padding-top: 1rem; }
+:root{color-scheme:dark;--back:#0b1220;--card:#121c2e;--ink:#eef3fa;--muted:#9fb0c7;--line:#2a3b55;--accent:#6ea8fe}
+*{box-sizing:border-box}
+body{margin:0;background:var(--back);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:40px 20px 56px}
+h1{font-size:32px;line-height:1.2;margin:0 0 8px;text-wrap:balance}
+h2{font-size:20px;margin:32px 0 8px}
+.card h2{margin-top:0}
+p,ul,dl{margin:0 0 14px}
+ul{padding-left:22px}
+dt{font-weight:650;margin-top:18px}
+dd{margin:4px 0 0}
+a{color:var(--accent)}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:22px 0}
+.card p:last-child{margin:0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
 </style>
 </head>
 <body>
 <main>
-<h1>App Support</h1>
-<p>Find the privacy policy and help page for your app.</p>
-<section aria-labelledby="network">
-<h2 id="network">Network Diagnostics Station</h2>
-<ul>
-<li><a href="network-diagnostics-station/privacy.html">Privacy policy</a></li>
-<li><a href="network-diagnostics-station/support.html">Help and support</a></li>
-</ul>
-</section>
-<section aria-labelledby="off-road">
-<h2 id="off-road">Off-Road Madness</h2>
-<ul>
-<li><a href="off-road-madness/privacy.html">Privacy policy</a></li>
-<li><a href="off-road-madness/support.html">Help and support</a></li>
-</ul>
-</section>
+<h1>App support</h1>
+<p>Choose your app for help or its privacy policy.</p>
+
+<div class="card">
+<h2>Network Diagnostics Station</h2>
+<p><a href="network-diagnostics-station/support.html">Help and support</a></p>
+<p><a href="network-diagnostics-station/privacy.html">Privacy policy</a></p>
+</div>
+
+<div class="card">
+<h2>Off-Road Madness</h2>
+<p><a href="off-road-madness/support.html">Help and support</a></p>
+<p><a href="off-road-madness/privacy.html">Privacy policy</a></p>
+</div>
+
+<div class="card">
+<h2>Calm Habits</h2>
+<p><a href="calm-habits/support.html">Help and support</a></p>
+<p><a href="calm-habits/privacy.html">Privacy policy</a></p>
+</div>
+
+<h2>Ask a question</h2>
+<p><a href="https://github.com/duckyluck123/app-support/issues">Open a request at GitHub</a> and start the title with the name of the app. You need a free GitHub account.</p>
+<p>Everyone can read requests, so leave out anything private, such as names, addresses and results. Never use them for a deletion request.</p>
 </main>
-<footer>
-<p>For help, you can <a href="https://github.com/duckyluck123/app-support/issues">open a GitHub issue</a> and put the name of the app in the title. A free GitHub account is required. Issues are public; do not include personal information, private addresses, diagnostic results or screenshots containing them.</p>
-</footer>
 </body>
 </html>
